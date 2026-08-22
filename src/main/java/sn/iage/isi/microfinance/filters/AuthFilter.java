@@ -1,0 +1,3 @@
+package sn.iage.isi.microfinance.filters;
+import jakarta.servlet.*;import jakarta.servlet.annotation.WebFilter;import jakarta.servlet.http.*;import java.io.*;
+@WebFilter("/*") public class AuthFilter implements Filter { public void doFilter(ServletRequest rq,ServletResponse rs,FilterChain chain)throws IOException,ServletException{HttpServletRequest r=(HttpServletRequest)rq;String u=r.getRequestURI();if(u.endsWith("login")||u.endsWith("login.jsp")||u.contains("/css/")||u.endsWith("index.jsp")){chain.doFilter(rq,rs);return;}if(r.getSession().getAttribute("user")==null){((HttpServletResponse)rs).sendRedirect(r.getContextPath()+"/login.jsp");return;}chain.doFilter(rq,rs);} }

@@ -1,0 +1,3 @@
+package sn.iage.isi.microfinance.servlets;
+import jakarta.servlet.*;import jakarta.servlet.annotation.WebServlet;import jakarta.servlet.http.*;import sn.iage.isi.microfinance.repositories.UserRepository;import sn.iage.isi.microfinance.utils.Password;import java.io.*;
+@WebServlet("/login") public class LoginServlet extends HttpServlet { protected void doPost(HttpServletRequest r,HttpServletResponse s)throws IOException,ServletException{var u=new UserRepository().login(r.getParameter("login"),Password.hash(r.getParameter("password")));if(u==null){r.setAttribute("error","Identifiants invalides ou utilisateur désactivé.");r.getRequestDispatcher("/login.jsp").forward(r,s);}else{r.getSession().setAttribute("user",u);s.sendRedirect(r.getContextPath()+"/dashboard");}} }
